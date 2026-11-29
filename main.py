@@ -551,41 +551,41 @@ def build():
     c.text_center(W // 2, 90, TICKER, 2, DARKRED)
     c.hline(mx, 110, W - 2 * mx, INK)
     c.text_center(W // 2, 116, REGIONS, 2, INK)
-    # Map + legend
-    map_x, map_y, map_w, map_h = mx, 138, 660, 104
+    # Map + legend (small, at the bottom of the top section)
+    map_x, map_y, map_w, map_h = mx, 418, 300, 58
     draw_map(c, map_x, map_y, map_w, map_h)
     lx = map_x + map_w + 12
-    c.text(lx, 138, "MAP - WHERE IT HAPPENED", 1, RED)
-    c.hline(lx, 148, W - mx - lx, INK)
+    c.text(lx, 418, "MAP - WHERE IT HAPPENED", 1, RED)
+    c.hline(lx, 428, W - mx - lx, INK)
     for i, (name, lon, lat) in enumerate(PLACES):
-        col = i % 2
-        row = i // 2
+        col = i % 4
+        row = i // 4
         px = lx + col * 165
-        py = 156 + row * 15
+        py = 436 + row * 15
         c.disc(px + 5, py + 4, 6, RED)
         num = str(i + 1)
         c.text(px + 5 - text_width(num, 1) // 2, py + 1, num, 1, WHITE)
         c.text(px + 12, py, name, 1, INK)
     # Timeline
-    c.text(mx, 250, "TIMELINE - UTC", 1, RED)
-    c.hline(mx, 260, W - 2 * mx, INK)
+    c.text(mx, 378, "TIMELINE - UTC", 1, RED)
+    c.hline(mx, 388, W - 2 * mx, INK)
     for i, (when, what) in enumerate(TIMELINE):
         col = i % 3
         row = i // 3
         tx = mx + col * 334
-        ty = 266 + row * 15
+        ty = 394 + row * 15
         c.text(tx, ty, when, 1, RED)
         c.text(tx + text_width(when, 1) + 8, ty, what, 1, INK)
-    # Heroes
-    hy = 300
+    # Heroes (big leads in the top third)
+    hy = 138
     col_w = (W - 2 * mx - 2 * 12) // 3
     for i, (place, kind, head, body, src) in enumerate(HEROES):
         x = mx + i * (col_w + 12)
         c.text(x, hy, place, 1, RED)
         c.hline(x, hy + 10, col_w, INK)
-        draw_scene(c, kind, x, hy + 14, col_w, 64)
-        c.frame(x, hy + 14, col_w, 64, INK, 1)
-        yy = c.para(x, hy + 84, head, 2, INK, col_w, leading=17)
+        draw_scene(c, kind, x, hy + 14, col_w, 120)
+        c.frame(x, hy + 14, col_w, 120, INK, 1)
+        yy = c.para(x, hy + 140, head, 2, INK, col_w, leading=17)
         yy = c.para(x, yy + 3, body, 1, INK, col_w, leading=10)
         c.text(x, yy + 2, src, 1, GREY)
     # Medium grid, 4 per row x 2 rows
